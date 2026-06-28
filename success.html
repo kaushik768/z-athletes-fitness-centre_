@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for your membership inquiry with Z ATHLETES. Claim your free pass now.">
+    <title>Inquiry Confirmed | Z ATHLETES - Premium Gym in Hojai</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS (Shares core theme styles) -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 10% 20%, rgba(20, 20, 20, 1) 0%, rgba(10, 10, 10, 1) 90.2%);
+            padding: 40px 20px;
+        }
+
+        .success-container {
+            width: 100%;
+            max-width: 580px;
+            text-align: center;
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .success-header {
+            margin-bottom: 30px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: var(--accent);
+            margin: 0 auto 20px;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.2); }
+        }
+
+        .success-title {
+            font-family: var(--font-heading);
+            font-size: 48px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .success-desc {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 450px;
+            margin: 0 auto 30px;
+        }
+
+        /* Glassmorphism Digital Pass */
+        .digital-pass {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.75) 0%, rgba(20, 20, 20, 0.9) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .digital-pass::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 20% 80%, rgba(255, 59, 48, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pass-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pass-logo {
+            font-family: var(--font-heading);
+            font-size: 26px;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        .pass-badge {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-red) 100%);
+            color: #FFFFFF;
+            font-family: var(--font-subheading);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .pass-body {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .pass-meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pass-meta-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .pass-meta-value {
+            font-family: var(--font-subheading);
+            font-size: 18px;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pass-footer {
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            padding-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pass-barcode {
+            width: 100%;
+            height: 50px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--text-primary),
+                var(--text-primary) 2px,
+                transparent 2px,
+                transparent 6px,
+                var(--text-primary) 6px,
+                var(--text-primary) 10px,
+                transparent 10px,
+                transparent 14px
+            );
+            opacity: 0.65;
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+
+        .pass-id {
+            font-family: monospace;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-success-whatsapp {
+            background-color: #25D366;
+            color: #FFFFFF;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-success-whatsapp:hover {
+            background-color: transparent;
+            color: #25D366;
+            border-color: #25D366;
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Decorative Background elements */
+        .pass-dot-left, .pass-dot-right {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: var(--bg-primary);
+            border-radius: 50%;
+            top: 72px; /* aligns with dashed border */
+            z-index: 2;
+        }
+
+        .pass-dot-left {
+            left: -12px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pass-dot-right {
+            right: -12px;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 575px) {
+            .success-title {
+                font-size: 36px;
+            }
+            .pass-body {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .success-actions {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="success-container">
+        <div class="success-header">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h1 class="success-title">Inquiry <span class="gradient-text">Confirmed</span></h1>
+            <p class="success-desc">Thank you for reaching out! Your digital pass has been generated. Show this pass at the front desk when you visit Z ATHLETES.</p>
+        </div>
+
+        <!-- Digital Pass Card -->
+        <div class="digital-pass">
+            <div class="pass-dot-left"></div>
+            <div class="pass-dot-right"></div>
+            
+            <div class="pass-header">
+                <div class="pass-logo">
+                    Z <span class="accent-text">ATHLETES</span>
+                </div>
+                <div class="pass-badge">1-Day Free Pass</div>
+            </div>
+            
+            <div class="pass-body">
+                <div class="pass-meta-item">
+                    <span class="pass-meta-label">Holder Name</span>
+                    <span class="pass-meta-value" id="pass-name">Guest Athlete</span>
+                </div>
+                <div class="pass-meta-item">
+                    <span class="pass-meta-label">Phone Number</span>
+                    <span class="pass-meta-value" id="pass-phone">+91 XXXXX XXXXX</span>
+                </div>
+                <div class="pass-meta-item">
+                    <span class="pass-meta-label">Interest</span>
+                    <span class="pass-meta-value" id="pass-interest">General Membership</span>
+                </div>
+                <div class="pass-meta-item">
+                    <span class="pass-meta-label">Valid Location</span>
+                    <span class="pass-meta-value">Hojai, Assam</span>
+                </div>
+            </div>
+            
+            <div class="pass-footer">
+                <div class="pass-barcode"></div>
+                <span class="pass-id" id="pass-id">ZA-8902-2309</span>
+            </div>
+        </div>
+
+        <!-- Action buttons to fast-track check-in -->
+        <div class="success-actions">
+            <a href="https://wa.me/917086360378?text=Hello%20Z%20ATHLETES%2C%20I%20just%20submitted%20a%20membership%20inquiry%20online.%20My%20name%20is%20" id="whatsapp-btn" target="_blank" class="btn btn-success-whatsapp btn-lg"><i class="fa-brands fa-whatsapp"></i> Fast-Track via WhatsApp</a>
+            <a href="index.html" class="btn btn-outline btn-lg"><i class="fa-solid fa-arrow-left"></i> Back to Site</a>
+        </div>
+    </div>
+
+    <!-- URL Parameter parsing script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name') || (params.get('phone') ? 'Guest Athlete' : '');
+            const phone = params.get('phone') || '+91 70863 60378';
+            let interestVal = params.get('interest') || params.get('plan') || 'General Membership';
+
+            // Clean up interest values
+            if (interestVal === 'general-membership' || interestVal === 'general-inquiry') interestVal = 'General Membership';
+            else if (interestVal === 'personal-training') interestVal = 'Personal Training';
+            else if (interestVal === 'weight-loss' || interestVal === '3-months-1900' || interestVal === '3-months-2400') interestVal = 'Weight Loss Focus';
+            else if (interestVal === 'muscle-building' || interestVal === '6-months-3700' || interestVal === '6-months-4400') interestVal = 'Muscle Building Focus';
+            else if (interestVal === 'monthly-700') interestVal = 'Under 22 - 1 Mo';
+            else if (interestVal === '12-months-7300') interestVal = 'Under 22 - 12 Mo';
+            else if (interestVal === 'monthly-900') interestVal = 'Above 22 - 1 Mo';
+            else if (interestVal === '12-months-8500') interestVal = 'Above 22 - 12 Mo';
+
+            // Update UI elements
+            document.getElementById('pass-name').textContent = name || 'Guest Athlete';
+            document.getElementById('pass-phone').textContent = phone;
+            document.getElementById('pass-interest').textContent = interestVal;
+
+            // Generate random Pass ID
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const randomNum2 = Math.floor(1000 + Math.random() * 9000);
+            const passId = `ZA-${randomNum}-${randomNum2}`;
+            document.getElementById('pass-id').textContent = passId;
+
+            // Customize WhatsApp Message link
+            const waBtn = document.getElementById('whatsapp-btn');
+            const displayName = name || 'Guest Athlete';
+            const encodedName = encodeURIComponent(displayName);
+            const encodedInterest = encodeURIComponent(interestVal);
+            const encodedPassId = encodeURIComponent(passId);
+            waBtn.href = `https://wa.me/917086360378?text=Hello%20Z%20ATHLETES%2C%20I%20just%20submitted%20my%20inquiry%20online.%20Name%3A%20${encodedName}%20%7C%20Interest%3A%20${encodedInterest}%20%7C%20Pass%20ID%3A%20${encodedPassId}.%20Please%20confirm%20my%20free%20trial!`;
+        });
+    </script>
+</body>
+</html>
